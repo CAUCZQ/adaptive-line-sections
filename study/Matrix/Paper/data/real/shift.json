@@ -1,0 +1,36 @@
+{
+  "source": "KevinConnorLee/SHIFT 443326746aa5da4daea2d933033adc50c75b7e7e",
+  "split": "discrete/videos/train/front",
+  "group_key": "videoName",
+  "frames": 1500000,
+  "videos": 3000,
+  "sha256": {
+    "det_3d.json": "5b69ce751db9e1c253b3255770d8cee6049c7537b8e4f3ef0c66c8cb3bce2cec",
+    "seq.csv": "b652cda2eb70154072b32808cb5339c16005e64582c23a8eb00192eb5916dc4f"
+  },
+  "total_labels": {
+    "car": 4890516,
+    "pedestrian": 5849646
+  },
+  "total_tracks": {
+    "car": 33732,
+    "pedestrian": 49406
+  },
+  "legal_labels": {
+    "pedestrian": 3722612,
+    "car": 1912067
+  },
+  "half_angle_rad": 0.6283185307179586,
+  "axes": [
+    "(z-5)/45",
+    "(atan2(x,z)+pi/5)/(2*pi/5)"
+  ],
+  "selector": "min sha256(videoName/name#trackId) over legal frames per videoName,trackId",
+  "n": 48569,
+  "d": 2,
+  "group_count": 2940,
+  "classes": {
+    "car": 17106,
+    "pedestrian": 31463
+  }
+}

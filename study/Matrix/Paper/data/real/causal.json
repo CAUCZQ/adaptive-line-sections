@@ -1,0 +1,56 @@
+{
+  "source": "Zenodo 4784282, trainset.tar.gz",
+  "sha256": {
+    "raw_latents_0.npy": "a55e25e51637a45def898b55c0d4308de7384a5cf46ee273df4db02bb1712e0f",
+    "latents_0.npy": "6e46f07da635c2f6194071347e5cea11279aea78eefa385c551984db0628a48f",
+    "raw_latents_1.npy": "9707bd7a1dcb2970e0a4b102da44726ccd885e4e57e1acdb508af1766c65b80b",
+    "latents_1.npy": "d0e9203fc82e55a9d16f88bfbe27ff16a00961df3c8de69996adea35880f968c",
+    "raw_latents_2.npy": "244feb342af47911f9c68ff5abb2e88afe47d2d2662b35a08bc1ee7371340724",
+    "latents_2.npy": "685c4cf69e31b126cb50e7ee63f45e6a680fe68db61aa16bec9acae23cf52849",
+    "raw_latents_3.npy": "f0b7d4028a305c64e8c60313d8c833de7941a0bdb2a846b9bf67a2982a5d2fa7",
+    "latents_3.npy": "d1841247604aa1b8aad3621d9ae4fe334286803f72938db24ef8694b6fdf7837",
+    "raw_latents_4.npy": "88fcf7b641704c64d0028aaec4e3b2c5b2a015be72d51d7933231f94e231884d",
+    "latents_4.npy": "404a0fd224a6e6a738ececd30a156232b8cde67353a79d5067c631830a628f96",
+    "raw_latents_5.npy": "f47d24348566eb495af6cc6676f505c2a0cf6f8eab4bb1eb2fbec80b228d4a86",
+    "latents_5.npy": "a110c7422a3fabfe86e609af437e18ebce1db43d4c922284fef60963dbf40a0e",
+    "raw_latents_6.npy": "6b0c675d924ee7d1d5e3734b200610bd2552854d00aa991bc84ac9e83af7f9c3",
+    "latents_6.npy": "b041bcc6e855b2b94360e39300d2e01dfced761be27227bf403abfca96072d69"
+  },
+  "raw_range": [
+    -1,
+    1
+  ],
+  "axes_zero_based": [
+    0,
+    1,
+    2,
+    6
+  ],
+  "rotation_zero_based": [
+    3,
+    4,
+    5
+  ],
+  "empirical_x_spotlight_correlation": {
+    "0": -0.006010976732650026,
+    "1": -0.7660387589914761,
+    "2": -0.7640331058057246,
+    "3": 0.7645046991004857,
+    "4": 0.7680246375080744,
+    "5": -0.7657120384697315,
+    "6": 0.7654353994359836
+  },
+  "group_key": "class/row",
+  "n": 252000,
+  "d": 4,
+  "group_count": 252000,
+  "classes": {
+    "0": 36000,
+    "1": 36000,
+    "2": 36000,
+    "3": 36000,
+    "4": 36000,
+    "5": 36000,
+    "6": 36000
+  }
+}

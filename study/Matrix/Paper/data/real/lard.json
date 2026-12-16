@@ -1,0 +1,47 @@
+{
+  "source": "DEEL-AI/LARD_V2 6c5a3818f491395f2b055d6d491d264574a280a1",
+  "sha256": {
+    "metadata_arcgis_train.csv": "296cd9a52f9982e11cc2c269044f05b0a14e95f32e212087fe10f4b8006297db",
+    "metadata_bingmaps_train.csv": "9f8df3466c8f8571ed90749bb8de55db0aeed5ee63b4500236ea0cbb39864831",
+    "metadata_flsim_train.csv": "63f1785df4d69cca77459e0c69ecafc1b85ec3d36bfd1c0756fb608492fad08b",
+    "metadata_ges_train.csv": "4be20d7d2507721e4b69ddbc97e5843363c8618921e94efa08ff3e5a87733eed",
+    "metadata_xplane_train.csv": "9076f8be59fe1cee77f9855c0fae0dd0563d1a2b5e6887a6c7a0f325967a4fd5"
+  },
+  "raw_rows": 66565,
+  "frame_keys": 13908,
+  "in_odd_rows": 57193,
+  "legal_rows": 52747,
+  "removed_repeated_legal_rows": 39676,
+  "source_counts": {
+    "arcgis": 8736,
+    "flsim": 1948,
+    "ges": 1406,
+    "bingmaps": 646,
+    "xplane": 335
+  },
+  "axes": [
+    "(1852*abs(along_track_distance)-280)/5720",
+    "(lateral_path_angle+3)/6",
+    "(-vertical_path_angle+5.2)/3.4",
+    "(roll+30)/60"
+  ],
+  "group_key": "airport",
+  "dedup": [
+    "airport",
+    "scenario",
+    "integer frame number"
+  ],
+  "source_priority": [
+    "arcgis",
+    "bingmaps",
+    "flsim",
+    "ges",
+    "xplane"
+  ],
+  "n": 13071,
+  "d": 4,
+  "group_count": 121,
+  "classes": {
+    "runway": 13071
+  }
+}
