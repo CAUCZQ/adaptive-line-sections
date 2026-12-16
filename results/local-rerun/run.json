@@ -1,0 +1,250 @@
+{
+  "versions": [
+    "3.12.16",
+    "2.3.5",
+    "1.17.0",
+    "g++ (Debian 14.2.0-19) 14.2.0"
+  ],
+  "workers": 2,
+  "smoke": false,
+  "constants": [
+    [
+      1024,
+      2,
+      251,
+      [
+        1
+      ],
+      969749
+    ],
+    [
+      1024,
+      4,
+      251,
+      [
+        1,
+        104,
+        48
+      ],
+      319704
+    ],
+    [
+      2048,
+      2,
+      509,
+      [
+        1
+      ],
+      162231
+    ],
+    [
+      2048,
+      4,
+      509,
+      [
+        1,
+        151,
+        232
+      ],
+      245074
+    ],
+    [
+      4096,
+      2,
+      1021,
+      [
+        1
+      ],
+      208119
+    ],
+    [
+      4096,
+      4,
+      1021,
+      [
+        1,
+        374,
+        421
+      ],
+      219996
+    ],
+    [
+      8192,
+      2,
+      2039,
+      [
+        1
+      ],
+      344451
+    ],
+    [
+      8192,
+      4,
+      2039,
+      [
+        1,
+        462,
+        608
+      ],
+      545019
+    ],
+    [
+      16384,
+      2,
+      4093,
+      [
+        1
+      ],
+      594012
+    ],
+    [
+      16384,
+      4,
+      4093,
+      [
+        1,
+        1210,
+        1555
+      ],
+      831845
+    ],
+    [
+      32768,
+      2,
+      8191,
+      [
+        1
+      ],
+      1046023
+    ],
+    [
+      32768,
+      4,
+      8191,
+      [
+        1,
+        3457,
+        1864
+      ],
+      2504898
+    ],
+    [
+      65536,
+      2,
+      16381,
+      [
+        1
+      ],
+      1835464
+    ],
+    [
+      65536,
+      4,
+      16381,
+      [
+        1,
+        6789,
+        5057
+      ],
+      2312793
+    ],
+    [
+      131072,
+      2,
+      32749,
+      [
+        1
+      ],
+      5462407
+    ],
+    [
+      131072,
+      4,
+      32749,
+      [
+        1,
+        12509,
+        13763
+      ],
+      9765114
+    ],
+    [
+      262144,
+      2,
+      65521,
+      [
+        1
+      ],
+      6799292
+    ],
+    [
+      262144,
+      4,
+      65521,
+      [
+        1,
+        18303,
+        27193
+      ],
+      9594541
+    ],
+    [
+      524288,
+      2,
+      131071,
+      [
+        1
+      ],
+      14432632
+    ],
+    [
+      524288,
+      4,
+      131071,
+      [
+        1,
+        57161,
+        27820
+      ],
+      35184933
+    ]
+  ],
+  "study_sha": {
+    "Matrix/Paper/direct.py": "47b542395410211730fc1d17b536026ed684900a58ede2b24a8d3ec248d60176",
+    "Matrix/Paper/direct_voronoi.cpp": "7e74dbcd31656408f4b0becd1dbb4018780223bdb673cb56d13d77bdf9f726c8",
+    "Matrix/Paper/verify2d.py": "de7e875c6f3b8ffa6781ca72e9a8b1146de49532103a5a985f70de215e8c941f",
+    "Matrix/Paper/panel.py": "8b5c3defdcf9195c7a9e6fabd76944c4ea4ebe7cab39fa1cc874a41c7000f866",
+    "Matrix/Paper/als_odd.py": "bda5ae3bb80a145418b5c53b6a25e490f8c96a2be7e185c9724394ea669ad0a2",
+    "Matrix/Paper/experiments/design.py": "e8b5a8d466f03e7b628d1848995334383de2fc3eed563f8fddf6488b9601c418",
+    "Matrix/Paper/methods/arcs.cpp": "1ccad16c654388affafc12bd90d12a0933cbf084a9512af882f37676c4744096",
+    "Matrix/Paper/methods/strong.cpp": "512e1c181a8eff3960d3006fcce266ca1d72d2a6633001ef0ad0d62f5912d7d3",
+    "Matrix/Paper/methods/flats.cpp": "ba7f8266a5e26060b6cbe82df974b6fe7e926cf4a5bf69a9515674c35ba1fe73",
+    "Matrix/Paper/methods/field.cpp": "5b82bfddd803fa31961ced02e242f3ce2085b7566ae6bf8b61b0468fc74693e9",
+    "Matrix/Paper/methods/sections.cpp": "289cc97d3ca7417ce1039bcbe7c218b323eecfb1b77429f7bb65b7f2830be0f3",
+    "Matrix/Paper/methods/peel.cpp": "87c973f86924b36e93ca6e3187a7416dd76475f40ad81a949bc341080f97f68f",
+    "Matrix/Paper/methods/fastbox.cpp": "7daba6ac5cf6b7169913ef3a44f07eb1fe54bc06e2200ab85ab3a53380bcfc86",
+    "Matrix/Paper/methods/residual.cpp": "4f0ca9f243cfbd16543786921bd6e90d8e1514e390a29ca933e8b87adad0dab3",
+    "Matrix/Paper/methods/baselines.py": "2669fe7f8374f01c301a8c575020abed3ccda8a2d1a842a79669bc9bc06a4d80",
+    "Matrix/Paper/methods/flats.py": "69d375a846385b1c1cc192edb4fd7d710706cff8ab58695eeb8ecff2637bcef6",
+    "Matrix/Paper/methods/strong.py": "b3ecfe720bd7d6c33e912f472f965ab92af4d3869322b36ba3a14789750b2721",
+    "Matrix/Paper/methods/fastbox.py": "3b334f820d340129fbf0ee6b4d30f87f5a70f0d2c30a85e152c646e4ccca3362",
+    "Matrix/Paper/methods/peel.py": "04edd42781aef59c1a2bcef6a7d99daba7afb4e2a309e5a8f5959e57636e0969",
+    "Matrix/Paper/methods/domain.py": "1eaae27fcacf6addb58ab9ab3001b4e700629ab8d44772b58297d25111c79fb9",
+    "Matrix/Paper/methods/__init__.py": "3ce4ea6ce3e0c173c1957d0d8fa83abf9933ee67812c5cfbf178ee22578d2d36",
+    "Matrix/Paper/methods/field.py": "8fbec951eb1aa5b21f7c4d3706f52cfb1095a2eeefe61c9cae8e9b5effd96da4",
+    "Matrix/Paper/methods/als.py": "3f1a70f0594a3d78ac546bfee875bf02526e5979e385528bdb22ce04297b55ed",
+    "Matrix/Paper/methods/integrator.py": "68f387d4a34e4f3fa6013315636741f3da4e3d5c566f407f9f79fec0a2bfc394",
+    "tasks.json": "f1d1d53c445d2e6111fdb2aaddd881f9b21adff17edbaec34bb48faf5621d665",
+    "Matrix/Paper/data/real/causal.npz": "59105f038bf1500d0f6cdfa32b7c9ec7eb73c98988b7460ac6bf77706dccb5fd",
+    "Matrix/Paper/data/real/lard.npz": "a344ded2d03505fb57c0453327b3104060b436d23f6efadcc79d746232541cf3",
+    "Matrix/Paper/data/real/tless.npz": "5c86ad3260ad03767a67128a1eb6adb13372b0be53a1d227f49c1839b83ab59f",
+    "Matrix/Paper/data/real/shift.npz": "8789c5c0e17c11fa1d7e2ca0b30ef0b65dc7af6d5c5d23f90f73aa1f3739ecef"
+  },
+  "local_sha": {
+    "protocol.md": "7615cb69bc9720f86ffaef12e17b4008145269698f3ef57bf6a38a5d1d5256c7",
+    "run.py": "f23c524fe26d004096f17ddf79e5f4e6df54da88488d5f96601a20c917924650",
+    "adaptive.cpp": "428e74b2a26b2c100617fcf4312db07cd13e49c0f00980e54779b5e01a2aa0c9"
+  },
+  "threads_per_worker": 1,
+  "purpose": "Local verification run, separate from paper measurements"
+}
