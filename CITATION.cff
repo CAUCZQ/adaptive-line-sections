@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this software, cite this repository and identify the commit you used."
+title: "Adaptive Line Sections (ALS)"
+type: software
+authors:
+  - name: "Adaptive Line Sections contributors"
+license: GPL-3.0-only
+keywords:
+  - data coverage
+  - operational design domain
+  - geometric algorithms
