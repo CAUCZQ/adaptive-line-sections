@@ -1,4 +1,2 @@
 * text=auto eol=lf
-*.csv -text
-*.png binary
-*.csv whitespace=cr-at-eol
+*.npz binary

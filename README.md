@@ -1,81 +1,64 @@
-# Adaptive Line Sections (ALS)
+# Adaptive Line Sections
 
-[中文说明](docs/README.zh-CN.md) · [Reproduce the experiments](docs/reproduction.md) · [Method and dataset references](docs/sources.csv)
+[中文说明](docs/README.zh-CN.md) · [Dataset sources and terms](data/README.md) · [GPL-3.0-only](LICENSE)
 
-ALS identifies operating conditions that have too few nearby observations and estimates the fraction of an operational design domain (ODD) that they occupy. The input is a set of normalized scene parameters. No trained classifier or image files are needed.
+Adaptive Line Sections (ALS) locates gaps in the coverage of a continuous parameter space. A point is uncovered if fewer than `k` observations lie within distance `rho`. ALS bounds counts over parallel line sections, clips regions that can already be classified, and integrates over the remaining regions. The same criterion can detect coverage lost between two versions of a dataset.
 
-![The same eight observations and spatial partition before and after line-section clipping. The unresolved area drops from 55.5 percent to 19.9 percent.](docs/clipping.png)
+## Run an example
 
-In this synthetic example, each disk represents the neighborhood of one observation. A single observation suffices for coverage. ALS uses bounds on observation counts across parallel lines to classify parts of each box without subdividing it again. Only the gray regions require further integration.
-
-## Quick start
-
-Use Linux or WSL2, Python 3.12 and a C++17 compiler. Run from a writable checkout. The first call builds the native libraries with g++.
+Use a writable checkout on 64-bit Linux or WSL2, Python 3.12 and a C++17 compiler with 128-bit integer support. The reference environment uses GCC 14. Python compiles the native modules on first use. Keep Python assertions enabled.
 
 ```bash
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 python example.py
+python run_case.py tless_15_00_natural
+python run_case.py causal_0_00_axis_5_replace --revision
 python -m unittest discover -s tests -v
+python check_data.py
 ```
+
+The first example compares a single disk with its analytic area. The other examples read observed coordinates and print JSON. No trained model, GPU or image download is needed for these examples.
+
+## Assess a dataset
 
 ```python
-from als import ALS
+from als import ALS, load_case
 
-model = ALS([[0.5, 0.5]], k=1, rho=0.25, nodes=127)
-print(model.predict([[0.5, 0.5], [0.0, 0.0]], verify=True))  # [False  True]
-print(model.bounds())                     # geometric interval for the gap fraction
-print(model.estimate(lines=4096, seed=42)) # about 0.80367
-print(model.spatial_error())               # upper bound on map error and lower bound on IoU
-print(model.witnesses()[0])                # largest confirmed gap box in this example
+x, settings = load_case("tless_15_00_natural")
+model = ALS(x, **settings, nodes=2047, bits=16)
+print(model.bounds())                # lower and upper uncovered fractions
+print(model.estimate(lines=16384, seed=42))
+print(model.witnesses()[:1])         # a confirmed gap box and an interior point
+print(model.predict(x[:3]))          # True means insufficient support
+print(model.predict(x[:3], verify=True))
+print(model.spatial_error())         # conditional error bound for this representation
+print(model.audit()["delta_hi"])     # independent outward-rounded calculation
 ```
 
-The example has a known answer. A disk of radius 1/4 lies inside the unit square, leaving an uncovered fraction of 1 − π/16 ≈ 0.80365046.
+For your own data, pass a finite array of shape `(n,2)` or `(n,4)` in the unit cube. Each row counts once. The distance is Euclidean in normalized coordinates. `periodic=(0,)` gives the first coordinate period one. Optional `boxes` have shape `(R,2,d)`, with a lower corner followed by an upper corner and pairwise disjoint interiors. Fractions use uniform volume on their union. Set the scale, domain, radius and minimum count for the application before fitting.
 
-## What the outputs mean
+- `nodes` counts all tree nodes, including roots. `bits` selects 16- or 32-bit local coefficients. The number of integration lines must cover the unresolved leaves.
+- The default prediction uses the stored representation. Verification can consult the original observations for ambiguous points. Witness boxes are subsets of the gaps. Several boxes may belong to one connected gap.
+- `spatial_error()` bounds the misclassified fraction of a fixed representation under the geometric and numerical assumptions described in [the method notes](docs/method.md). This quantity differs from the error of the randomized volume estimate.
 
-A query is a gap if fewer than `k` rows lie within distance `rho`, including points exactly on the radius. Duplicate observations count separately. Set `periodic=(0,)` for a first coordinate with unit period. The public interface supports two or four dimensions, up to three periodic axes and a union of normalized axis-aligned boxes with disjoint interiors. Each box is a pair of lower and upper coordinate vectors.
+## Compare two versions
 
-| Call | Interpretation |
-| --- | --- |
-| `predict(q)` | A Boolean gap label for each row of q using the 16-bit map. True means a gap. |
-| `predict(q, verify=True)` | Recheck numerically ambiguous decisions using the original observations. |
-| `witnesses()` | Confirmed gap boxes, their centers and local counts. The list may be empty. |
-| `bounds()` | Lower and upper bounds on the uncovered fraction, using normalized volume. |
-| `estimate(lines, seed)` | Confirmed gap volume plus a randomized Sobol’ line integral over the remaining regions. Use at least one line per unresolved leaf. |
-| `spatial_error()` | `delta` bounds the fraction mislabeled by the fixed map. `iou_lower` bounds its intersection over union with the true gap set from below. |
+```python
+from als import CoverageLoss, load_revision
 
-The map bounds assume correct regional classifications, complete accounting of candidate observations and periodic copies, and valid numerical error bounds. The randomized integral has its own error. A small volume bound can still allow a small gap to be missed entirely. The method assesses data coverage under the chosen coordinates and thresholds. Detector accuracy and operational safety require separate evaluation.
-
-## Check the reported results
-
-The following commands use the Python standard library and the included measurements. They work offline, without downloading benchmark data.
-
-```bash
-python scripts/verify_results.py
-python scripts/check_rerun.py
+x, membership, settings = load_revision("causal_0_00_axis_5_replace")
+loss = CoverageLoss(x, membership, **settings)
+print(loss.bounds())                      # two exact rational endpoints
+print(loss.predict(x[:3], verify=False))  # -1 unresolved, 0 no loss, 1 loss
+print(loss.predict(x[:3]))                # verify unresolved queries
 ```
 
-The first command replays the original CPU budgets from individual stages. It also checks matching partition hashes and recomputes the spatial error bounds from their components. The second checks a separate local rerun. The two sets of timing records are kept apart.
+Use one row per observation identity in the union of both versions. Membership codes are 0 for retained, 1 for removed and 2 for added. The shared count is used in both coverage decisions. Keep the domain and threshold fixed across versions.
 
-| Question | Comparison in the manuscript | Recorded result |
-| --- | --- | --- |
-| How accurately is gap volume estimated? | Table XII, ALS vs. full-domain randomized Sobol’ line integration at 100 ms of CPU time | MAE decreased by 73.9% on original inputs and 69.8% on controlled modifications. |
-| How much does clipping tighten the map bound? | Table XVI, with and without clipping on identical 2,047-node partitions of 32 original inputs | The mean upper bound fell from 352.44 to 129.73 parts per million, a 63.19% reduction. |
-| How often does the bound establish IoU ≥ 0.99? | Same ablation and 16-bit coefficient precision | The count rose from 16 to 31 maps out of 32. |
+## Inputs and licensing
 
-Time-limited results depend on the machine. At the same number of lines the experiment did not establish a significant MAE difference between ALS and full-domain randomized Sobol’ integration. The IoU counts describe a theoretical lower bound.
+The public data directory includes three normalized coordinate pools, the row selections for all four benchmarks and the local SHIFT preparation script. See [data/README.md](data/README.md) for provenance, transformations and licensing. This repository contains the ALS implementation and input data with examples and checks. Experimental comparison code and manuscript results are kept separately.
 
-## Repository guide
-
-- [als.py](als.py) exposes the public API. [example.py](example.py) is a self-contained numerical check.
-- [The research implementation](study/Matrix/Paper/als_odd.py) combines adaptive subdivision, [clipping](study/Matrix/Paper/methods/peel.cpp), [integration](study/Matrix/Paper/methods/residual.cpp) and [map error bounds](study/Matrix/Paper/cert_bound.py).
-- [Volume experiment](extras/volume/protocol.md) and [spatial error ablation](study/bounds/protocol.md) describe the two experiments included here. The directories preserve the research code's import structure.
-- [Reproduction guide](docs/reproduction.md) gives dataset preparation, full measurement and scoring commands. [Archived measurements](results/) include both panels and paired comparisons.
-
-## Citation and license
-
-This repository accompanies *Data Completeness Assessment for Model Training: The Adaptive Line Sections Method for Operational Design Domains*. When reporting results, identify the commit, the coverage criterion and the computational budget. The dataset and comparator references are in [sources.csv](docs/sources.csv).
-
-The original ALS code is distributed under the [GNU General Public License, version 3 only](LICENSE) (SPDX identifier `GPL-3.0-only`). Third-party datasets and libraries retain their own terms. The repository contains no benchmark imagery or raw annotation archives.
+Code is licensed under GPL-3.0-only. Dataset licenses and attribution requirements are independent of the code license.

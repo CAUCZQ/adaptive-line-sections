@@ -7,5 +7,5 @@ authors:
 license: GPL-3.0-only
 keywords:
   - data coverage
-  - operational design domain
+  - dataset completeness
   - geometric algorithms
