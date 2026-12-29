@@ -1,1 +1,0 @@
-"""Visual training metadata adapters."""
