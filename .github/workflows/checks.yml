@@ -1,22 +1,17 @@
 name: ALS checks
-on: [push, pull_request, workflow_dispatch]
+on: [push, pull_request]
 permissions:
   contents: read
 jobs:
-  tests:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 15
+  test:
+    runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
-        with:
-          persist-credentials: false
-      - uses: actions/setup-python@v6
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
           cache: pip
-          cache-dependency-path: requirements.txt
-      - run: python scripts/verify_results.py
-      - run: python scripts/check_rerun.py
       - run: python -m pip install -r requirements.txt
-      - run: python example.py
-      - run: python -m unittest discover -s tests -v
+      - run: python -B -m unittest discover -s tests -v
+      - run: python -B example.py
+      - run: python -B check_data.py
